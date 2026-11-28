@@ -318,7 +318,7 @@
   </div>
 
   <script>
-  const SCRIPT_URL_GOOGLE_SHEETS = 'https://script.google.com/macros/s/AKfycbxeku_GI8CW29Ec_5RE95FmhlGXxBZanN9k7lkbHhKTo89qn68VXzhshagTpnLzMt7NJA/exec'; // REEMPLAZAR CON TU URL
+  const SCRIPT_URL_GOOGLE_SHEETS = 'https://script.google.com/macros/s/AKfycbxhCvkt7wLn5-v09ChFuYXK4-hE2_a0AXlBTiJrPl6lZmdV8kt-ZslNrAgUnmxLYS5pAg/exec'; // REEMPLAZAR CON TU URL
 
   const MODO_ENV = 'APK'; // 'WEB' | 'APK'
 
@@ -409,6 +409,7 @@
         ADDRESS_AGENCIA = data.direccion || ADDRESS_AGENCIA;
         PLAZO_AGENCIA = data.plazo || PLAZO_AGENCIA;
         MAPS_AGENCIA = data.mapa || '';
+        HOURS_AGENCIA = data.horario || '';
 
         // Guardamos en local storage
         const datosAGuardar = {
@@ -618,8 +619,8 @@
   }
 
   function obtenerTextoAdicional(opcion) {
-    const text_fijo = `Es importante que tome en cuenta que tiene un plazo de ${PLAZO_AGENCIA} hábiles para retirar su encomieda, de lo contrario será devuelta a la agencia de orígen.`;
-    if (opcion === 'DEVOLUCION') return "Su encomieda está pronta a ser devuelta a la agencia de orígen.";
+    const text_fijo = `Es importante que tome en cuenta que tiene un plazo de ${PLAZO_AGENCIA} hábiles para retirar su encomieda, de lo contrario será devuelta a la agencia de orígen. Tome sus precauciones.`;
+    if (opcion === 'DEVOLUCION') return "Su encomieda está pronta a ser devuelta a la agencia de orígen. Tome sus precauciones.";
     if (opcion === 'FERIADO') {
       const hoy = new Date();
       const opcionesFecha = { weekday: 'long', day: '2-digit', month: 'long' };
@@ -1229,9 +1230,9 @@
     if (data.destinatario_telefono) {
       const phoneDest = formatearTelefonoVZLA(data.destinatario_telefono);
 
-      const plantillaWA_Dest = `¡Feliz y bendecido día ☀! \n\nEstimad@ *${nombreDestinatario}*, le escribimos de *MRW ${NAME_AGENCIA}*\nEstamos ubicados 📌 en ${ADDRESS_AGENCIA} y laboramos 🕕 horario corrido desde 08:00 AM hasta las 04:50 PM.${txtUbicacionEnlace}\n\nNos complace informarle que su encomieda de tipo *${tipoYClase}* con guía 🏷️ *${guiaCorta}* se encuentra lista para ser retirada en oficina.\n\n📋 *Detalles del envío:*\n${detallesPaquete}\n\n`;
+      const plantillaWA_Dest = `¡Feliz y bendecido día ☀! \n\nEstimad@ *${nombreDestinatario}*, le escribimos de *MRW ${CODE_AGENCIA} ${NAME_AGENCIA}*\nEstamos ubicados 📌 en ${ADDRESS_AGENCIA} y laboramos 🕕 *${HOURS_AGENCIA}*.${txtUbicacionEnlace}\n\nNos complace informarle que su encomieda de tipo *${tipoYClase}* con guía 🏷️ *${guiaCorta}* se encuentra lista para ser retirada en oficina.\n\n⚠️Para realizar el retiro de su encomienda es indispensable (obligatorio) presentar su cédula de identidad laminada (en físico) o en su defecto, licencia de conducir o pasaporte.\n\n📋 *Detalles del envío:*\n${detallesPaquete}\n\n`;
 
-      const plantillaSMS_Dest = `¡Feliz y bendecido día! \n\nEstimad@ ${nombreDestinatario}, le escribimos de MRW ${NAME_AGENCIA}\nEstamos ubicados en ${ADDRESS_AGENCIA} y laboramos horario corrido desde 08:00 AM hasta las 04:50 PM.\n\nNos complace informarle que su encomieda de tipo ${tipoYClase} con guía ${guiaCorta} se encuentra lista para ser retirada en oficina.\n\nDetalles del envío:\n${detallesPaquete}\n\n`;
+      const plantillaSMS_Dest = `¡Feliz y bendecido día! \n\nEstimad@ ${nombreDestinatario}, le escribimos de MRW ${CODE_AGENCIA} ${NAME_AGENCIA}\nEstamos ubicados en ${ADDRESS_AGENCIA} y laboramos ${HOURS_AGENCIA}.\n\nNos complace informarle que su encomieda de tipo ${tipoYClase} con guía ${guiaCorta} se encuentra lista para ser retirada en oficina.\n\n⚠️Para realizar el retiro de su encomienda es indispensable 🚨 (obligatorio) presentar su cédula de identidad laminada (en físico) o en su defecto, licencia de conducir o pasaporte\n\nDetalles del envío:\n${detallesPaquete}\n\n`;
 
       actions.appendChild(crearBotonApp(`💬 WhatsApp Destinatario`, `https://wa.me/${phoneDest}?text=${encodeURIComponent(plantillaWA_Dest)}`, 'btn-whatsapp'));
       actions.appendChild(crearBotonApp(`📱 SMS Destinatario`, `sms:${phoneDest}?body=${encodeURIComponent(plantillaSMS_Dest)}`, 'btn-sms'));
@@ -1239,7 +1240,7 @@
 
     if (data.remitente_telefono) {
       const phoneRem = formatearTelefonoVZLA(data.remitente_telefono);
-      const plantillaWA_Rem = `¡Feliz y bendecido día ☀! \n\nEstimad@ *${nombreRemitente}*, le escribimos de MRW ${NAME_AGENCIA}.\n\nLe notificamos que el envío *${tipoYClase}* que realizó con guía 🏷️ *${guiaCorta}* consignado a *${nombreDestinatario}* no fue retirado y ha sido devuelto a nuestra agencia, debe pasar retirando la encomienda.\n`;
+      const plantillaWA_Rem = `¡Feliz y bendecido día ☀! \n\nEstimad@ *${nombreRemitente}*, le escribimos de MRW ${CODE_AGENCIA} ${NAME_AGENCIA}.\n\nLe notificamos que el envío *${tipoYClase}* que realizó con guía 🏷️ *${guiaCorta}* consignado a *${nombreDestinatario}* no fue retirado y ha sido devuelto a nuestra agencia, debe pasar retirando la encomienda.\n`;
 
       actions.appendChild(crearBotonApp(`💬 WhatsApp Remitente`, `https://wa.me/${phoneRem}?text=${encodeURIComponent(plantillaWA_Rem)}`, 'btn-remitente'));
     }
